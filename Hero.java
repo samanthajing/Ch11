@@ -1,6 +1,7 @@
 public class Hero {
-	private int hp, maxHp, power, heroCount;
+	private int hp, maxHp, power;
 	private String name;
+	private static int heroCount;
 	public Hero(String name, int maxHp, int power) {
 		hp = maxHp;
 		this.maxHp = maxHp;
@@ -30,7 +31,11 @@ public class Hero {
 		hp = Math.min(hp+amount, maxHp);
 	}
 	public boolean attack(Hero target) {
-		
+		if(!isDefeated() && !target.name.equals(name)) {
+			target.takeDamage(power);
+			return true;
+		}
+		return false;
 	}
 	public String toString() {
 		if (isDefeated()) {
@@ -40,3 +45,4 @@ public class Hero {
 		 }
 	}
 }
+
