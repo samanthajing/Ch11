@@ -24,12 +24,13 @@ public class Duration {
 		return hours*3600 + minutes*60 + seconds;
 	}
 	public Duration add(Duration other) {
-		int totalSeconds = 3600*(hours+other.hours)+60*(minutes+other.minutes)+seconds+other.seconds;
+		int totalSeconds = getTotalSeconds()+other.getTotalSeconds();
 		Duration sum = new Duration (totalSeconds);
 		return sum;
 	}
 	public void increment(int seconds) {
-		 
+		int totalSeconds = getTotalSeconds()+seconds;
+		Duration d = new Duration(totalSeconds);
 	}
 	public boolean equals(Duration other) {
 		int dTotals = hours*3600+minutes*60+seconds;
@@ -37,10 +38,14 @@ public class Duration {
 		return dTotals == oTotals; 
 	}
 	public String toString() {
-		return hours + ":" + minutes + ":" + seconds;
+		return hours + ":" + twoDigits(minutes) + ":" + twoDigits(seconds);
 	}
-	public int twoDigits {
-		
+	public String twoDigits(int n) {
+		if (n<10) {
+			return "0" + n;
+		} else {
+			return "" + n;
+		}
 	}
-	
 }
+
