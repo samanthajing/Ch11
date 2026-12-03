@@ -30,7 +30,9 @@ public class Duration {
 	}
 	public void increment(int seconds) {
 		int totalSeconds = getTotalSeconds()+seconds;
-		Duration d = new Duration(totalSeconds);
+		hours = totalSeconds/3600;
+		minutes = totalSeconds/60%60;
+		this.seconds = totalSeconds%60;
 	}
 	public boolean equals(Duration other) {
 		int dTotals = hours*3600+minutes*60+seconds;

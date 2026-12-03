@@ -28,14 +28,17 @@ public class Hero {
 		hp = Math.max(hp-amount, 0);
 	}
 	public void heal(int amount) {
-		hp = Math.min(hp+amount, maxHp);
+		if (!isDefeated()) {
+			hp = Math.min(hp+amount, maxHp);
+		}
 	}
 	public boolean attack(Hero target) {
-		if(!isDefeated() && !target.name.equals(name)) {
+		if(isDefeated() || target.name.equals(name)) {
+			return false;
+		} else {
 			target.takeDamage(power);
 			return true;
 		}
-		return false;
 	}
 	public String toString() {
 		if (isDefeated()) {
