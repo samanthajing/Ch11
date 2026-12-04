@@ -11,7 +11,7 @@ public class WordleGame {
 	public int getGuessesLeft() {
 		return guessesLeft;
 	}
-	public boolean getisSolved() {
+	public boolean isSolved() {
 		return solved;
 	}
 	public boolean isOver() {
@@ -22,10 +22,22 @@ public class WordleGame {
             return "GAME OVER";
         }
         String pattern = "";
-        guessLeft--;
-        if (word.equals(secret)) {
-			solved = true;
-		}
-        
-        
+        guessesLeft--;
+        for (int i = 0; i < 5; i++) {
+            String letter = word.substring(i, i + 1);
+            if (letter.equals(secret.substring(i, i + 1))) {
+                pattern += "G";
+            } else if (secret.indexOf(letter) != -1) {
+                pattern += "Y";
+            } else {
+                pattern += "-";
+            }
+        }
+        if (pattern.equals("GGGGG")) {
+            solved = true;
+        }
+        return pattern;
+	}
 }
+
+
